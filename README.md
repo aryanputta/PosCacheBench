@@ -2,9 +2,7 @@
 
 Benchmarking how positional-attention geometry interacts with KV-cache budget pressure in long-context inference.
 
-**Recruiter scan:** AI infrastructure intern, ML systems intern, LLM inference intern, and systems software intern proof. This repo is a focused benchmark: it studies when KV-cache retention policies fail because positional-attention geometry makes far evidence fragile under a fixed memory budget.
-
-**Proof in one line:** On 21 real Brain documents, `stratified_geometry` beat recent-only retention at the same KV budget, including a +0.413 top-k evidence-success gain at 25% budget.
+**Proof in one line:** On 21 real long-form documents, `stratified_geometry` beat recent-only retention at the same KV budget, including a +0.413 top-k evidence-success gain at 25% budget.
 
 ## Gap
 
@@ -14,13 +12,13 @@ Existing KV-cache benchmarks usually compare eviction or compression policies as
 
 ## What This Builds
 
-PosCacheBench is a CPU-only benchmark harness that uses real local documents from Aryan's Brain as the corpus. It creates long-document retrieval tasks from real source text, then evaluates whether positional-attention proxy functions and KV retention policies preserve the evidence chunk under different cache budgets.
+PosCacheBench is a CPU-only benchmark harness that uses a local corpus of real long-form documents. It creates long-document retrieval tasks from real source text, then evaluates whether positional-attention proxy functions and KV retention policies preserve the evidence chunk under different cache budgets.
 
 This is not a full LLM runtime. It is the first systems probe: isolate positional geometry and cache selection before spending GPU time on model-level evaluation.
 
 ## Research Base
 
-Stored in `/Users/srini/Brain/ml/papers/inference/`:
+Papers this benchmark builds on:
 
 - `Attention Is All You Need.pdf`
 - `vLLM paper.pdf`
@@ -28,12 +26,10 @@ Stored in `/Users/srini/Brain/ml/papers/inference/`:
 - `R-KV- RAN .pdf`
 - `Using group theory to explore the space of positional encodings for attention.md`
 
-Related Brain synthesis: `[[Jane Street ML Design Clippings]]`.
-
 ## System Design
 
 ```text
-real Brain corpus
+real document corpus
   -> document tokenization
   -> evidence tasks by position: early, middle, late
   -> positional-attention proxy scoring
@@ -121,7 +117,7 @@ At 25% KV budget, stratified_geometry should improve evidence top-k success over
 
 ## First Results
 
-First local run on 21 real Brain documents:
+First local run on 21 real long-form documents:
 
 | budget | recent | stratified_geometry | delta |
 |---:|---:|---:|---:|
