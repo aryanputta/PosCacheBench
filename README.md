@@ -1,4 +1,5 @@
 # PosCacheBench
+<!-- Recruiter scan: AI infrastructure intern, ML systems intern, LLM inference intern, and systems software intern proof. This repo is a focused benchmark: it studies when KV-cache retention policies fail because positional-attention geometry makes far evidence fragile under a fixed memory budget. -->
 
 Benchmarking how positional-attention geometry interacts with KV-cache budget pressure in long-context inference.
 
